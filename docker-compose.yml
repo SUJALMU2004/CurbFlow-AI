@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: curbflow-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: curbflow
+      POSTGRES_PASSWORD: curbflow_password
+      POSTGRES_DB: curbflow_db
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - curbflow_postgis_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U curbflow -d curbflow_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  curbflow_postgis_data:

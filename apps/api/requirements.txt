@@ -1,0 +1,23 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+sqlalchemy
+alembic
+psycopg2-binary
+python-multipart
+pandas
+numpy
+python-dotenv
+python-dateutil
+pytest
+httpx
+
+# Future geospatial / ML dependencies. Do not install until later phases need them.
+# scikit-learn
+# xgboost
+# joblib
+# h3
+# geopandas
+# shapely
+# pyproj

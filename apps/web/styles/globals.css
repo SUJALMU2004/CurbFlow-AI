@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --color-background: oklch(0.985 0.004 247.858);
+  --color-foreground: oklch(0.208 0.042 265.755);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.208 0.042 265.755);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.208 0.042 265.755);
+  --color-primary: oklch(0.488 0.243 264.376);
+  --color-primary-foreground: oklch(0.985 0.004 247.858);
+  --color-secondary: oklch(0.96 0.013 247.858);
+  --color-secondary-foreground: oklch(0.279 0.041 260.031);
+  --color-muted: oklch(0.96 0.013 247.858);
+  --color-muted-foreground: oklch(0.446 0.043 257.281);
+  --color-accent: oklch(0.94 0.04 196.7);
+  --color-accent-foreground: oklch(0.208 0.042 265.755);
+  --color-destructive: oklch(0.637 0.237 25.331);
+  --color-destructive-foreground: oklch(0.985 0.004 247.858);
+  --color-border: oklch(0.89 0.018 252.894);
+  --color-input: oklch(0.89 0.018 252.894);
+  --color-ring: oklch(0.488 0.243 264.376);
+  --color-success: oklch(0.62 0.16 149);
+  --color-warning: oklch(0.78 0.16 76);
+  --color-critical: oklch(0.62 0.22 25);
+  --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.mappls-map-frame {
+  isolation: isolate;
+}
+
+.mappls-map-host {
+  position: absolute;
+  inset: 0;
+  min-height: 100%;
+  height: 100%;
+  width: 100%;
+}
+
+.mappls-map-host > div:first-child,
+.mappls-map-host .maplibregl-map,
+.mappls-map-host .mapboxgl-map,
+.mappls-map-host .mappls-map,
+.mappls-map-host canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.mappls-map-host canvas {
+  display: block;
+}
+
+.curbflow-map-marker {
+  align-items: center;
+  background: var(--marker-color);
+  border: 2px solid #fff;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+  display: inline-flex;
+  height: var(--marker-size);
+  justify-content: center;
+  padding: 0;
+  pointer-events: auto;
+  transition:
+    box-shadow 160ms ease,
+    transform 160ms ease;
+  width: var(--marker-size);
+}
+
+.curbflow-map-marker:hover {
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.34);
+  transform: scale(1.12);
+}
+
+.curbflow-map-marker--risk {
+  border-radius: 999px;
+}
+
+.curbflow-map-marker--corridor {
+  border-radius: 4px;
+}
+
+.curbflow-map-marker--prediction {
+  background: #fff;
+  border: 3px solid var(--marker-color);
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--marker-color) 20%, transparent),
+    0 6px 16px rgba(15, 23, 42, 0.32);
+}
+
+.curbflow-map-marker--prediction::after {
+  background: var(--marker-color);
+  border-radius: 999px;
+  content: "";
+  height: calc(var(--marker-size) * 0.42);
+  width: calc(var(--marker-size) * 0.42);
+}
+
+.curbflow-map-marker--enforcement {
+  border-radius: 5px;
+  transform: rotate(45deg);
+}
+
+.curbflow-map-marker--enforcement:hover {
+  transform: rotate(45deg) scale(1.12);
+}
+
+@media print {
+  .no-print,
+  aside,
+  nav {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .report-page {
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+}

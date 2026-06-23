@@ -1,0 +1,1 @@
+from app.services.mappls_config_service import MapplsConfigService as MapplsService

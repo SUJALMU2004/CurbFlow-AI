@@ -1,0 +1,25 @@
+node_modules/
+.next/
+dist/
+build/
+.codex-run-logs/
+.env
+.env.local
+.env.*.local
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+uploads/
+apps/api/uploads/
+*.csv
+*.sqlite
+*.log
+.DS_Store
+
+# Local verification screenshots
+map-check.png
+*-check.png
